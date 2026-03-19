@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar solid">
+    <h2 class="logo dark">MyShop</h2>
+
+    <div class="nav-links dark-links">
+        <a href="{{ url_for('product_list') }}">Shop</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+
+<h1 class="title">Your Cart</h1>
+
+<div class="cart-container">
+    {% for item in items %}
+    <div class="cart-card">
+        
+        <img src="{{ url_for('static', filename='images/' + item.image) }}" class="cart-img">
+
+        <div class="cart-info">
+            <h3>{{ item.name }}</h3>
+            <p>₱{{ item.price }}</p>
+        </div>
+
+        <a href="{{ url_for('remove', name=item.name) }}">
+            <button class="btn-danger">Remove</button>
+        </a>
+
+    </div>
+    {% endfor %}
+</div>
+
+{% if items|length == 0 %}
+<p class="empty">Your cart is empty</p>
+{% endif %}
+
+</body>
+</html>
